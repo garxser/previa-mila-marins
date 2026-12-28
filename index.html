@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Prévia: Mila Marins Salão de Beleza</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap" rel="stylesheet">
+<style>
+:root{--verde:#0f4a45;--rosa:#f6d5de;--claro:#fdf3f5;--mel:#f2b33d;--tinta:#17302d}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font:400 1.0625rem/1.6 "Bricolage Grotesque",system-ui,sans-serif;color:var(--tinta);background:var(--claro)}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--mel);outline-offset:3px}
+.aviso{background:var(--mel);padding:.55rem 1.25rem;text-align:center;font-size:.9rem;line-height:1.4}
+.w{max-width:1080px;margin:auto;padding-inline:1.25rem}
+.hero{background:var(--rosa);position:relative;overflow:hidden}
+.hero .w{position:relative;padding-block:1.5rem 4.5rem;min-height:600px;display:flex;flex-direction:column}
+.marca{font-weight:800;font-size:1.25rem;line-height:1.15;color:var(--verde)}
+.marca span{display:block;font-weight:400;font-size:.95rem}
+#cachos{position:absolute;top:0;right:0;height:100%;width:46%}
+.hero-t{margin-top:auto;max-width:570px}
+h1{font-weight:800;font-size:clamp(2.6rem,7vw,4.7rem);line-height:.98;letter-spacing:-.03em;color:var(--verde);text-wrap:balance}
+.hero p{margin:1.25rem 0 1.75rem;max-width:44ch;font-size:1.125rem}
+.bt{display:inline-block;background:var(--verde);color:#fff;font:600 1.0625rem/1.2 inherit;font-family:inherit;padding:1rem 1.5rem;border-radius:99px;text-decoration:none}
+.bt:hover{background:#0a3632}
+.status{display:block;margin-top:1rem;font-weight:600}
+section{padding-block:4.5rem}
+h2{font-weight:800;font-size:clamp(1.8rem,4vw,2.7rem);line-height:1.08;letter-spacing:-.02em;color:var(--verde);margin-bottom:1rem;text-wrap:balance}
+.dois{display:grid;grid-template-columns:1fr 1fr;gap:3.5rem;align-items:start}
+.lista label{display:flex;gap:1rem;align-items:center;padding:1rem 0;border-bottom:1px solid #0f4a4533;font-size:1.25rem;font-weight:600;cursor:pointer}
+.lista input{width:1.5rem;height:1.5rem;accent-color:var(--verde);flex:none}
+.lista .bt{margin-top:1.75rem}
+.casa{background:var(--verde);color:#fff}
+.casa h2{color:var(--rosa)}
+.casa li{padding:.9rem 0;border-bottom:1px solid #ffffff33}
+ul{list-style:none;padding:0}
+.nota{font-weight:800;color:var(--mel)}
+dl{display:grid;grid-template-columns:auto 1fr;gap:.4rem 1.5rem}
+dd{margin:0;font-weight:600}
+.mapa{margin-top:1.5rem;display:inline-block;font-weight:600;text-underline-offset:4px}
+footer{padding:2rem 0 3rem;font-size:.95rem;border-top:1px solid #0f4a4533}
+@media(max-width:760px){
+ .hero .w{min-height:700px;padding-bottom:3rem}
+ #cachos{width:56%;height:300px}
+ .dois{grid-template-columns:1fr;gap:2rem}
+ section{padding-block:3.25rem}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="aviso">Prévia feita como proposta. Este ainda não é o site oficial do salão.</div>
+<header class="hero">
+ <svg id="cachos" viewBox="0 0 500 600" preserveAspectRatio="xMidYMin slice" aria-hidden="true"></svg>
+ <div class="w">
+  <div class="marca">Mila Marins<span>Salão de Beleza</span></div>
+  <div class="hero-t">
+   <h1>Seu cacho em boas mãos</h1>
+   <p>Corte, hidratação, escova, sobrancelha e maquiagem no Centro de Itaboraí, com a Camila Marins e equipe.</p>
+   <a class="bt" href="#agendar">Escolher serviço e agendar</a>
+   <span class="status" id="status">Terça a sábado, das 9h às 18h</span>
+  </div>
+ </div>
+</header>
+<main>
+<section id="agendar"><div class="w dois">
+ <div>
+  <h2>O que você quer fazer?</h2>
+  <p>Marque um ou mais serviços. O botão abre o WhatsApp do salão com a mensagem já escrita, e a equipe confirma o horário com você.</p>
+ </div>
+ <form class="lista" id="form">
+  <label><input type="checkbox" value="corte para cabelo cacheado">Corte para cabelo cacheado</label>
+  <label><input type="checkbox" value="corte">Corte</label>
+  <label><input type="checkbox" value="hidratação e escova">Hidratação e escova</label>
+  <label><input type="checkbox" value="sobrancelha">Sobrancelha</label>
+  <label><input type="checkbox" value="maquiagem">Maquiagem</label>
+  <a class="bt" id="zap" target="_blank" rel="noopener" href="https://wa.me/5521986110661">Agendar pelo WhatsApp</a>
+ </form>
+</div></section>
+<section class="casa"><div class="w dois">
+ <div>
+  <h2>Um salão de família, com café feito na hora</h2>
+  <p>A Camila abriu o salão em junho de 2018. Tem cliente que corta com ela há anos e hoje traz a mãe junto.</p>
+ </div>
+ <div>
+  <p><span class="nota">4,9 de 5 no Google</span>, em 78 avaliações. O que as clientes mais elogiam:</p>
+  <ul>
+   <li>O corte certo para quem tem cacho</li>
+   <li>O cuidado e a atenção da equipe</li>
+   <li>O ambiente familiar e o café fresquinho</li>
+   <li>O preço justo</li>
+  </ul>
+ </div>
+</div></section>
+<section><div class="w dois">
+ <div>
+  <h2>Venha nos visitar</h2>
+  <p>Rua Raimundo de Farias, 261<br>Centro, Itaboraí, RJ<br>CEP 24800-037</p>
+  <a class="mapa" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Mila+Marins+Sal%C3%A3o+de+Beleza+Itabora%C3%AD&query_place_id=ChIJnWbcsZDBmQARPnDY0sZtXS8">Abrir no Google Maps</a>
+ </div>
+ <dl>
+  <dt>Terça a sábado</dt><dd>9h às 18h</dd>
+  <dt>Domingo e segunda</dt><dd>Fechado</dd>
+  <dt>Telefone</dt><dd><a href="tel:+5521986110661">(21) 98611-0661</a></dd>
+ </dl>
+</div></section>
+</main>
+<footer><div class="w">Mila Marins Salão de Beleza. Prévia de site montada com informações públicas, para aprovação do salão.</div></footer>
+<script>
+// cachos desenhados: cada mecha é uma espiral que cai
+const svg=document.getElementById('cachos'),cores=['#0f4a45','#17605a','#f2b33d','#0f4a45','#c9793a'];
+for(let i=0;i<11;i++){
+ const x0=30+i*46,n=300,fim=330+170*Math.abs(Math.sin(i*1.7)),r=19+5*Math.sin(i*2.3);let d='';
+ for(let k=0;k<=n;k++){const t=k/n,a=t*(9+i%3)*Math.PI*2+i,g=Math.min(1,t*3+.15);
+  const x=x0+Math.sin(t*3+i)*12+Math.cos(a)*r*g,y=-30+t*fim+Math.sin(a)*r*.62*g;
+  d+=(k?'L':'M')+x.toFixed(1)+' '+y.toFixed(1)}
+ const p=document.createElementNS('http://www.w3.org/2000/svg','path');
+ p.setAttribute('d',d);p.setAttribute('fill','none');p.setAttribute('stroke',cores[i%5]);
+ p.setAttribute('stroke-width',8);p.setAttribute('stroke-linecap','round');p.setAttribute('stroke-linejoin','round');svg.append(p)}
+const form=document.getElementById('form'),zap=document.getElementById('zap');
+function msg(){const s=[...form.querySelectorAll(':checked')].map(e=>e.value);
+ const lista=s.length>1?s.slice(0,-1).join(', ')+' e '+s.at(-1):s[0];
+ zap.href='https://wa.me/5521986110661?text='+encodeURIComponent(s.length?`Oi! Quero agendar: ${lista}. Quais horários vocês têm?`:'Oi! Quero agendar um horário no salão.')}
+form.addEventListener('change',msg);msg();
+const q=new Intl.DateTimeFormat('en-US',{timeZone:'America/Sao_Paulo',weekday:'short',hour:'numeric',hourCycle:'h23'}).formatToParts(new Date());
+const dia=q.find(p=>p.type=='weekday').value,h=+q.find(p=>p.type=='hour').value;
+if(!['Sun','Mon'].includes(dia)&&h>=9&&h<18)document.getElementById('status').textContent='Horário de hoje: aberto até as 18h';
+</script>
+</body>
+</html>
