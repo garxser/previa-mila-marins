@@ -7,43 +7,46 @@
 <title>Prévia: Mila Marins Salão de Beleza</title>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap" rel="stylesheet">
 <style>
-:root{--verde:#0f4a45;--rosa:#f6d5de;--claro:#fdf3f5;--mel:#f2b33d;--tinta:#17302d}
+:root{--ameixa:#4e2340;--lilas:#ecdfea;--claro:#fbf8fa;--ouro:#f0c350;--tinta:#2a1824}
 *{box-sizing:border-box;margin:0}
 html{scroll-behavior:smooth}
 body{font:400 1.0625rem/1.6 "Bricolage Grotesque",system-ui,sans-serif;color:var(--tinta);background:var(--claro)}
 a{color:inherit}
-:focus-visible{outline:3px solid var(--mel);outline-offset:3px}
-.aviso{background:var(--mel);padding:.55rem 1.25rem;text-align:center;font-size:.9rem;line-height:1.4}
+:focus-visible{outline:3px solid var(--ouro);outline-offset:3px}
+.aviso{background:var(--ouro);padding:.55rem 1.25rem;text-align:center;font-size:.9rem;line-height:1.4}
 .w{max-width:1080px;margin:auto;padding-inline:1.25rem}
-.hero{background:var(--rosa);position:relative;overflow:hidden}
+.hero{background:var(--lilas);position:relative;overflow:hidden}
 .hero .w{position:relative;padding-block:1.5rem 4.5rem;min-height:600px;display:flex;flex-direction:column}
-.marca{font-weight:800;font-size:1.25rem;line-height:1.15;color:var(--verde)}
+.marca{font-weight:800;font-size:1.25rem;line-height:1.15;color:var(--ameixa)}
 .marca span{display:block;font-weight:400;font-size:.95rem}
-#cachos{position:absolute;top:0;right:0;height:100%;width:46%}
-.hero-t{margin-top:auto;max-width:570px}
-h1{font-weight:800;font-size:clamp(2.6rem,7vw,4.7rem);line-height:.98;letter-spacing:-.03em;color:var(--verde);text-wrap:balance}
+.topo{position:absolute;top:0;right:0;height:100%;width:46%;object-fit:cover;object-position:50% 30%}
+.secador{display:block;width:100%;height:300px;object-fit:cover;object-position:60% 30%;margin-top:1.75rem;border-radius:4px}
+.hero-t{margin-top:auto;max-width:min(570px,50%)}
+h1{font-weight:800;font-size:clamp(2.6rem,7vw,4.7rem);line-height:.98;letter-spacing:-.03em;color:var(--ameixa);text-wrap:balance}
 .hero p{margin:1.25rem 0 1.75rem;max-width:44ch;font-size:1.125rem}
-.bt{display:inline-block;background:var(--verde);color:#fff;font:600 1.0625rem/1.2 inherit;font-family:inherit;padding:1rem 1.5rem;border-radius:99px;text-decoration:none}
-.bt:hover{background:#0a3632}
+.bt{display:inline-block;background:var(--ameixa);color:#fff;font:600 1.0625rem/1.2 inherit;font-family:inherit;padding:1rem 1.5rem;border-radius:99px;text-decoration:none}
+.bt:hover{background:#371529}
 .status{display:block;margin-top:1rem;font-weight:600}
 section{padding-block:4.5rem}
-h2{font-weight:800;font-size:clamp(1.8rem,4vw,2.7rem);line-height:1.08;letter-spacing:-.02em;color:var(--verde);margin-bottom:1rem;text-wrap:balance}
+h2{font-weight:800;font-size:clamp(1.8rem,4vw,2.7rem);line-height:1.08;letter-spacing:-.02em;color:var(--ameixa);margin-bottom:1rem;text-wrap:balance}
 .dois{display:grid;grid-template-columns:1fr 1fr;gap:3.5rem;align-items:start}
-.lista label{display:flex;gap:1rem;align-items:center;padding:1rem 0;border-bottom:1px solid #0f4a4533;font-size:1.25rem;font-weight:600;cursor:pointer}
-.lista input{width:1.5rem;height:1.5rem;accent-color:var(--verde);flex:none}
+.lista label{display:flex;gap:1rem;align-items:center;padding:1rem 0;border-bottom:1px solid #4e234033;font-size:1.25rem;font-weight:600;cursor:pointer}
+.lista input{width:1.5rem;height:1.5rem;accent-color:var(--ameixa);flex:none}
 .lista .bt{margin-top:1.75rem}
-.casa{background:var(--verde);color:#fff}
-.casa h2{color:var(--rosa)}
+.casa{background:var(--ameixa);color:#fff}
+.casa h2{color:var(--lilas)}
 .casa li{padding:.9rem 0;border-bottom:1px solid #ffffff33}
 ul{list-style:none;padding:0}
-.nota{font-weight:800;color:var(--mel)}
+.nota{font-weight:800;color:var(--ouro)}
 dl{display:grid;grid-template-columns:auto 1fr;gap:.4rem 1.5rem}
 dd{margin:0;font-weight:600}
 .mapa{margin-top:1.5rem;display:inline-block;font-weight:600;text-underline-offset:4px}
-footer{padding:2rem 0 3rem;font-size:.95rem;border-top:1px solid #0f4a4533}
+footer{padding:2rem 0 3rem;font-size:.95rem;border-top:1px solid #4e234033}
 @media(max-width:760px){
- .hero .w{min-height:700px;padding-bottom:3rem}
- #cachos{width:56%;height:300px}
+ .hero .w{min-height:0;padding-bottom:3rem}
+ .topo{position:static;display:block;width:100%;height:390px}
+ .hero-t{max-width:none;margin-top:1.5rem}
+ .secador{height:230px}
  .dois{grid-template-columns:1fr;gap:2rem}
  section{padding-block:3.25rem}
 }
@@ -53,7 +56,7 @@ footer{padding:2rem 0 3rem;font-size:.95rem;border-top:1px solid #0f4a4533}
 <body>
 <div class="aviso">Prévia feita como proposta. Este ainda não é o site oficial do salão.</div>
 <header class="hero">
- <svg id="cachos" viewBox="0 0 500 600" preserveAspectRatio="xMidYMin slice" aria-hidden="true"></svg>
+ <img class="topo" src="https://images.unsplash.com/photo-1632984814154-6e07a671ae58?w=1200&q=75&auto=format&fit=crop" alt="Mulher sorrindo com o cabelo cacheado solto">
  <div class="w">
   <div class="marca">Mila Marins<span>Salão de Beleza</span></div>
   <div class="hero-t">
@@ -69,6 +72,7 @@ footer{padding:2rem 0 3rem;font-size:.95rem;border-top:1px solid #0f4a4533}
  <div>
   <h2>O que você quer fazer?</h2>
   <p>Marque um ou mais serviços. O botão abre o WhatsApp do salão com a mensagem já escrita, e a equipe confirma o horário com você.</p>
+  <img class="secador" loading="lazy" src="https://images.unsplash.com/photo-1712641966810-611ff1503c6d?w=1000&q=75&auto=format&fit=crop" alt="Mulher secando o cabelo cacheado com difusor">
  </div>
  <form class="lista" id="form">
   <label><input type="checkbox" value="corte para cabelo cacheado">Corte para cabelo cacheado</label>
@@ -107,18 +111,8 @@ footer{padding:2rem 0 3rem;font-size:.95rem;border-top:1px solid #0f4a4533}
  </dl>
 </div></section>
 </main>
-<footer><div class="w">Mila Marins Salão de Beleza. Prévia de site montada com informações públicas, para aprovação do salão.</div></footer>
+<footer><div class="w">Mila Marins Salão de Beleza. Prévia de site montada com informações públicas, para aprovação do salão. As fotos são ilustrativas, do Unsplash. No site final entram as fotos do salão.</div></footer>
 <script>
-// cachos desenhados: cada mecha é uma espiral que cai
-const svg=document.getElementById('cachos'),cores=['#0f4a45','#17605a','#f2b33d','#0f4a45','#c9793a'];
-for(let i=0;i<11;i++){
- const x0=30+i*46,n=300,fim=330+170*Math.abs(Math.sin(i*1.7)),r=19+5*Math.sin(i*2.3);let d='';
- for(let k=0;k<=n;k++){const t=k/n,a=t*(9+i%3)*Math.PI*2+i,g=Math.min(1,t*3+.15);
-  const x=x0+Math.sin(t*3+i)*12+Math.cos(a)*r*g,y=-30+t*fim+Math.sin(a)*r*.62*g;
-  d+=(k?'L':'M')+x.toFixed(1)+' '+y.toFixed(1)}
- const p=document.createElementNS('http://www.w3.org/2000/svg','path');
- p.setAttribute('d',d);p.setAttribute('fill','none');p.setAttribute('stroke',cores[i%5]);
- p.setAttribute('stroke-width',8);p.setAttribute('stroke-linecap','round');p.setAttribute('stroke-linejoin','round');svg.append(p)}
 const form=document.getElementById('form'),zap=document.getElementById('zap');
 function msg(){const s=[...form.querySelectorAll(':checked')].map(e=>e.value);
  const lista=s.length>1?s.slice(0,-1).join(', ')+' e '+s.at(-1):s[0];
