@@ -35,10 +35,15 @@ h2{font-weight:800;font-size:clamp(1.8rem,4vw,2.7rem);line-height:1.08;letter-sp
 .lista .bt{margin-top:1.75rem}
 .cachos{background:#fff}
 .cachos .secador{margin-top:0;height:420px}
-.perg{font-weight:600;font-size:1.25rem;margin-top:1.75rem}
+.perg{font-weight:800;font-size:1.6rem;line-height:1.15;color:var(--ameixa)}
 .tipos{display:flex;flex-wrap:wrap;gap:.75rem;margin:.75rem 0}
-.tipos a{border:2px solid var(--ameixa);color:var(--ameixa);font-weight:600;padding:.75rem 1.35rem;border-radius:99px;text-decoration:none}
-.tipos a:hover{background:var(--ameixa);color:#fff}
+.tipos button{font-family:inherit;font-size:1.0625rem;background:none;cursor:pointer;border:2px solid var(--ameixa);color:var(--ameixa);font-weight:600;padding:.75rem 1.35rem;border-radius:99px;text-decoration:none}
+.tipos button:hover,.tipos [aria-pressed=true]{background:var(--ameixa);color:#fff}
+#cabelo{margin-top:2rem;scroll-margin-top:1.5rem}
+#agendar{scroll-margin-top:-1.5rem}
+#titulo:focus{outline:none}
+.passo{font-weight:600;font-size:.95rem;margin-bottom:.25rem}
+[hidden]{display:none!important}
 .dica{font-size:.95rem}
 .casa{background:var(--ameixa);color:#fff}
 .casa h2{color:var(--lilas)}
@@ -70,7 +75,7 @@ footer{padding:2rem 0 3rem;font-size:.95rem;border-top:1px solid #4e234033}
   <div class="hero-t">
    <h1>Seu cacho em boas mãos</h1>
    <p>Corte de cabelo cacheado, hidratação, escova, sobrancelha e maquiagem na Rua Raimundo de Farias, no Centro de Itaboraí.</p>
-   <a class="bt" href="#agendar">Escolher serviço e agendar</a>
+   <a class="bt" href="#cabelo">Agendar meu horário</a>
    <span class="status" id="status">Terça a sábado, das 9h às 18h</span>
   </div>
  </div>
@@ -80,23 +85,28 @@ footer{padding:2rem 0 3rem;font-size:.95rem;border-top:1px solid #4e234033}
  <div>
   <h2>Cacho cortado errado arma. Aqui, não.</h2>
   <p>Uma cliente cortou o cacho com a Camila em 2019 e nunca mais deixou outra pessoa mexer. Hoje a mãe dela também corta aqui.</p>
-  <p class="perg">Como é o seu cabelo?</p>
-  <div class="tipos">
-   <a data-tipo="ondulado">Ondulado</a><a data-tipo="cacheado">Cacheado</a><a data-tipo="crespo">Crespo</a>
+  <div id="cabelo">
+   <p class="passo">Passo 1 de 2</p>
+   <h3 class="perg">Como é o seu cabelo?</h3>
+   <div class="tipos" id="tipos">
+    <button type="button" data-tipo="liso">Liso</button><button type="button" data-tipo="ondulado">Ondulado</button><button type="button" data-tipo="cacheado">Cacheado</button><button type="button" data-tipo="crespo">Crespo</button><button type="button" data-tipo="rosto">Só sobrancelha ou maquiagem</button>
+   </div>
+   <p class="dica">Toque no seu. A gente mostra só os serviços que servem para você.</p>
   </div>
-  <p class="dica">Toque no seu tipo e fale com a gente no WhatsApp.</p>
  </div>
  <img class="secador" loading="lazy" src="https://images.unsplash.com/photo-1712641966810-611ff1503c6d?w=1000&q=75&auto=format&fit=crop" alt="Mulher secando o cabelo cacheado com difusor">
 </div></section>
 <section id="agendar"><div class="w dois">
  <div>
-  <h2>O que você quer fazer?</h2>
+  <p class="passo">Passo 2 de 2</p>
+  <h2 id="titulo" tabindex="-1">O que você quer fazer?</h2>
   <p>Marque um ou mais serviços. A mensagem já vai pronta para o nosso WhatsApp, e a gente confirma o horário com você.</p>
+  <a class="mapa" id="voltar" href="#cabelo" hidden>Trocar o tipo de cabelo</a>
  </div>
  <form class="lista" id="form">
-  <label><input type="checkbox" value="corte para cabelo cacheado">Corte para cabelo cacheado</label>
-  <label><input type="checkbox" value="corte">Corte</label>
-  <label><input type="checkbox" value="hidratação e escova">Hidratação e escova</label>
+  <label data-cabelo><input type="checkbox" value="corte"><span id="corte">Corte</span></label>
+  <label data-cabelo><input type="checkbox" value="hidratação">Hidratação</label>
+  <label data-cabelo><input type="checkbox" value="escova">Escova</label>
   <label><input type="checkbox" value="sobrancelha">Sobrancelha</label>
   <label><input type="checkbox" value="maquiagem">Maquiagem</label>
   <a class="bt" id="zap" target="_blank" rel="noopener" href="https://wa.me/5521986110661">Agendar pelo WhatsApp</a>
@@ -135,11 +145,21 @@ footer{padding:2rem 0 3rem;font-size:.95rem;border-top:1px solid #4e234033}
 <footer><div class="w">Mila Marins Salão de Beleza. Prévia de site montada com informações públicas, para aprovação do salão. As fotos são ilustrativas, do Unsplash. No site final entram as fotos do salão.</div></footer>
 <script>
 const form=document.getElementById('form'),zap=document.getElementById('zap');
+let tipo='';
 function msg(){const s=[...form.querySelectorAll(':checked')].map(e=>e.value);
  const lista=s.length>1?s.slice(0,-1).join(', ')+' e '+s.at(-1):s[0];
- zap.href='https://wa.me/5521986110661?text='+encodeURIComponent(s.length?`Oi! Quero agendar: ${lista}. Quais horários vocês têm?`:'Oi! Quero agendar um horário no salão.')}
+ const cab=tipo&&tipo!='rosto'?`Meu cabelo é ${tipo}. `:'';
+ zap.href='https://wa.me/5521986110661?text='+encodeURIComponent('Oi! '+cab+(s.length?`Quero agendar: ${lista}. Quais horários vocês têm?`:'Quero agendar um horário no salão.'))}
 form.addEventListener('change',msg);msg();
-document.querySelectorAll('[data-tipo]').forEach(a=>{a.target='_blank';a.rel='noopener';a.href='https://wa.me/5521986110661?text='+encodeURIComponent(`Oi! Meu cabelo é ${a.dataset.tipo} e quero marcar um corte. Quais horários vocês têm?`)});
+document.querySelectorAll('[data-tipo]').forEach(b=>b.addEventListener('click',()=>{
+ tipo=b.dataset.tipo;const rosto=tipo=='rosto';
+ document.querySelectorAll('[data-tipo]').forEach(x=>x.setAttribute('aria-pressed',x==b));
+ form.querySelectorAll('[data-cabelo]').forEach(l=>{l.hidden=rosto;if(rosto)l.firstChild.checked=false});
+ document.getElementById('corte').textContent=rosto||tipo=='liso'?'Corte':`Corte para cabelo ${tipo}`;
+ document.getElementById('titulo').textContent=rosto?'Sobrancelha, maquiagem ou as duas?':`O que você quer fazer no seu cabelo ${tipo}?`;
+ document.getElementById('voltar').hidden=false;msg();
+ document.getElementById('agendar').scrollIntoView();document.getElementById('titulo').focus({preventScroll:true});
+}));
 const q=new Intl.DateTimeFormat('en-US',{timeZone:'America/Sao_Paulo',weekday:'short',hour:'numeric',hourCycle:'h23'}).formatToParts(new Date());
 const dia=q.find(p=>p.type=='weekday').value,h=+q.find(p=>p.type=='hour').value;
 if(!['Sun','Mon'].includes(dia)&&h>=9&&h<18)document.getElementById('status').textContent='Horário de hoje: aberto até as 18h';
